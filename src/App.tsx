@@ -68,7 +68,7 @@ export function App() {
                 src="/images/hero-solar-park.webp"
                 alt="Aerial panorama of a utility-scale solar park engineered and executed by S.R. Sungrid"
                 width={1280}
-                height={853}
+                height={767}
                 fetchPriority="high"
               />
               <figcaption className="hero-media-caption">
@@ -89,7 +89,7 @@ export function App() {
                   src="/images/rooftop-industrial.webp"
                   alt="High-efficiency commercial and industrial rooftop solar PV installation on blue metal roofing"
                   width={1000}
-                  height={451}
+                  height={432}
                   fetchPriority="high"
                 />
               </div>
