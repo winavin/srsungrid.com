@@ -1162,6 +1162,52 @@ a {
   word-break: break-word;
 }
 
+.contact-card-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.contact-hero {
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem);
+  background-image: var(--hero-glow);
+}
+
+.contact-hero h1 {
+  font-size: clamp(2.2rem, 4.8vw, 3.75rem);
+  max-width: 46rem;
+  margin-block-end: 1.15rem;
+}
+
+.contact-hero-lead {
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  color: var(--text-secondary);
+  max-width: 44rem;
+}
+
+.cta-banner {
+  text-align: center;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 4vw, 3.25rem);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.cta-banner h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.65rem);
+  margin-block-end: 0.85rem;
+}
+
+.cta-banner p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+
 .contact-card-icon {
   width: 42px;
   height: 42px;

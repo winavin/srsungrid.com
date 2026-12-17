@@ -2,14 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 
-const NAV_LINKS = [
-  { href: '#solutions', label: 'Solutions' },
-  { href: '#capabilities', label: 'Capabilities' },
-  { href: '#calculator', label: 'Calculator' },
-  { href: '#portfolio', label: 'Portfolio' },
-  { href: '#gallery', label: 'Gallery' },
-  { href: '#about', label: 'About' },
-];
+interface NavbarProps {
+  currentPath: string;
+  onNavigate: (path: string, hash?: string) => void;
+}
 
 function getSystemScheme(): 'light' | 'dark' {
   if (typeof window === 'undefined') return 'light';
@@ -23,7 +19,7 @@ function getEffectiveScheme(): 'light' | 'dark' {
   return getSystemScheme();
 }
 
-export function Navbar() {
+export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const drawerRef = useRef<HTMLDialogElement>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -33,7 +29,10 @@ export function Navbar() {
       if (event.key !== 'color-scheme') return;
       const meta = document.querySelector('meta[name="color-scheme"]');
       if (!meta) return;
-      meta.setAttribute('content', event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : 'light dark');
+      meta.setAttribute(
+        'content',
+        event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : 'light dark'
+      );
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
@@ -68,11 +67,28 @@ export function Navbar() {
     setDrawerOpen(false);
   };
 
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    path: string,
+    hash?: string
+  ) => {
+    e.preventDefault();
+    closeDrawer();
+    onNavigate(path, hash);
+  };
+
+  const isContact = currentPath === '/contact';
+
   return (
     <>
       <header className="site-header">
         <div className="container header-inner">
-          <a href="#top" className="brand-lockup" aria-label="S.R. Sungrid Home">
+          <a
+            href="/"
+            className="brand-lockup"
+            aria-label="S.R. Sungrid Home"
+            onClick={(e) => handleNavClick(e, '/')}
+          >
             <img
               src="/images/sr-sungrid-logo.svg"
               alt=""
@@ -87,11 +103,31 @@ export function Navbar() {
           </a>
 
           <nav className="desktop-nav" aria-label="Primary">
-            {NAV_LINKS.map((item) => (
-              <a key={item.href} href={item.href}>
-                {item.label}
-              </a>
-            ))}
+            <a
+              href="/#capabilities"
+              onClick={(e) => handleNavClick(e, '/', 'capabilities')}
+            >
+              Capabilities
+            </a>
+            <a
+              href="/#portfolio"
+              onClick={(e) => handleNavClick(e, '/', 'portfolio')}
+            >
+              Portfolio
+            </a>
+            <a
+              href="/#about"
+              onClick={(e) => handleNavClick(e, '/', 'about')}
+            >
+              About
+            </a>
+            <a
+              href="/contact"
+              aria-current={isContact ? 'page' : undefined}
+              onClick={(e) => handleNavClick(e, '/contact')}
+            >
+              Contact Us
+            </a>
           </nav>
 
           <div className="header-actions">
@@ -111,8 +147,12 @@ export function Navbar() {
               </span>
             </button>
 
-            <a href="#contact" className="btn btn-primary header-cta">
-              Request Proposal <ArrowUpRight size={16} aria-hidden="true" />
+            <a
+              href="/contact"
+              className="btn btn-primary header-cta"
+              onClick={(e) => handleNavClick(e, '/contact')}
+            >
+              Get Proposal <ArrowUpRight size={16} aria-hidden="true" />
             </a>
 
             <button
@@ -164,16 +204,49 @@ export function Navbar() {
 
           <nav aria-label="Mobile">
             <ul className="nav-drawer-links">
-              {NAV_LINKS.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href} onClick={closeDrawer}>
-                    <span>{item.label}</span>
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
               <li>
-                <a href="#contact" onClick={closeDrawer}>
+                <a
+                  href="/"
+                  aria-current={!isContact ? 'page' : undefined}
+                  onClick={(e) => handleNavClick(e, '/')}
+                >
+                  <span>Home</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#capabilities"
+                  onClick={(e) => handleNavClick(e, '/', 'capabilities')}
+                >
+                  <span>Capabilities</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#portfolio"
+                  onClick={(e) => handleNavClick(e, '/', 'portfolio')}
+                >
+                  <span>Portfolio</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#about"
+                  onClick={(e) => handleNavClick(e, '/', 'about')}
+                >
+                  <span>About</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/contact"
+                  aria-current={isContact ? 'page' : undefined}
+                  onClick={(e) => handleNavClick(e, '/contact')}
+                >
                   <span>Contact Us</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
@@ -181,7 +254,11 @@ export function Navbar() {
             </ul>
           </nav>
 
-          <a href="#contact" className="btn btn-primary" onClick={closeDrawer}>
+          <a
+            href="/contact"
+            className="btn btn-primary"
+            onClick={(e) => handleNavClick(e, '/contact')}
+          >
             Get Project Proposal
           </a>
         </div>
