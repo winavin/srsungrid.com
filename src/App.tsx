@@ -283,7 +283,7 @@ export function App() {
             </section>
 
             {/* Interactive Solar Calculator */}
-            <SolarCalculator />
+            <SolarCalculator onRequestStudy={() => navigate('/contact')} />
 
             {/* 5-Step Working Process */}
             <section className="section section-subtle" aria-labelledby="process-heading">

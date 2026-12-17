@@ -3,7 +3,11 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 
 type CalcMode = 'rooftop' | 'utility';
 
-export function SolarCalculator() {
+interface SolarCalculatorProps {
+  onRequestStudy: () => void;
+}
+
+export function SolarCalculator({ onRequestStudy }: SolarCalculatorProps) {
   const [mode, setMode] = useState<CalcMode>('rooftop');
   const [monthlyBillInr, setMonthlyBillInr] = useState<number>(150000);
   const [utilityMw, setUtilityMw] = useState<number>(20);
@@ -138,7 +142,14 @@ export function SolarCalculator() {
             )}
 
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.85rem' }}>
-              <a href="#contact" className="btn btn-primary">
+              <a
+                href="/contact"
+                className="btn btn-primary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onRequestStudy();
+                }}
+              >
                 Request Detailed Feasibility Study <ArrowRight size={16} aria-hidden="true" />
               </a>
               <span
