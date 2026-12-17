@@ -1,0 +1,183 @@
+/* ==========================================================================
+   S.R. SUNGRID — Design System Tokens (Dual Light & Dark Mode)
+   Palette derived directly from sr-sungrid-logo.svg / sr-sungrid-logo.png:
+   - Royal Solar Blue: #073E98 -> Cyan-Teal: #2AB2C8
+   - Energy Magenta:   #E11F74 -> Rose Glow: #EF7EC0
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Raw brand palette */
+  --brand-blue-deep: #073e98;
+  --brand-blue-mid: #0a489c;
+  --brand-blue-bright: #1c6fe3;
+  --brand-cyan: #2ab2c8;
+  --brand-cyan-soft: #56d4e6;
+  --brand-magenta: #e11f74;
+  --brand-magenta-deep: #860043;
+  --brand-magenta-bright: #ff4796;
+  --brand-rose: #ef7ec0;
+
+  /* Typography */
+  --font-display: 'Days Sans Black', 'Days One', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+
+  /* Light mode values */
+  --bg-page-light: #fbfbfd;
+  --bg-elevated-light: #ffffff;
+  --bg-subtle-light: #f2f4f8;
+  --bg-glass-light: rgba(251, 251, 253, 0.92);
+  --text-primary-light: #111622;
+  --text-secondary-light: #495266;
+  --text-tertiary-light: #697389;
+  --border-subtle-light: rgba(7, 62, 152, 0.11);
+  --border-strong-light: rgba(7, 62, 152, 0.24);
+  --accent-primary-light: #073e98;
+  --accent-primary-hover-light: #052e75;
+  --accent-secondary-light: #c81464;
+  --accent-cyan-light: #0e7c90;
+  --on-accent-light: #ffffff;
+  --shadow-card-light: 0 24px 60px -24px rgba(7, 30, 74, 0.14), 0 4px 16px -6px rgba(7, 30, 74, 0.06);
+  --hero-glow-light: radial-gradient(ellipse 75% 55% at 50% 0%, rgba(42, 178, 200, 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 85% 15%, rgba(225, 31, 116, 0.10), transparent 70%);
+
+  /* Dark mode values */
+  --bg-page-dark: #050811;
+  --bg-elevated-dark: #0c1220;
+  --bg-subtle-dark: #121a2d;
+  --bg-glass-dark: rgba(5, 8, 17, 0.92);
+  --text-primary-dark: #f5f7fc;
+  --text-secondary-dark: #adb7cc;
+  --text-tertiary-dark: #808ca6;
+  --border-subtle-dark: rgba(140, 178, 255, 0.13);
+  --border-strong-dark: rgba(42, 178, 200, 0.34);
+  --accent-primary-dark: #3b9eff;
+  --accent-primary-hover-dark: #63b5ff;
+  --accent-secondary-dark: #ff4d9b;
+  --accent-cyan-dark: #38d2e8;
+  --on-accent-dark: #040914;
+  --shadow-card-dark: 0 28px 70px -24px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --hero-glow-dark: radial-gradient(ellipse 75% 55% at 50% 0%, rgba(7, 62, 152, 0.42), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 85% 15%, rgba(225, 31, 116, 0.22), transparent 70%);
+
+  /* Fallback default tokens (Light) */
+  --bg-page: var(--bg-page-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --bg-subtle: var(--bg-subtle-light);
+  --bg-glass: var(--bg-glass-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-tertiary: var(--text-tertiary-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --accent-primary: var(--accent-primary-light);
+  --accent-primary-hover: var(--accent-primary-hover-light);
+  --accent-secondary: var(--accent-secondary-light);
+  --accent-cyan: var(--accent-cyan-light);
+  --on-accent: var(--on-accent-light);
+  --shadow-card: var(--shadow-card-light);
+  --hero-glow: var(--hero-glow-light);
+  --scrollbar-track: #eef1f6;
+  --scrollbar-thumb: #95a2b8;
+
+  /* Apple-style fluid spacing & radii */
+  --container-max: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-space: clamp(4.5rem, 9vw, 8rem);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+}
+
+/* Fallback for browsers without light-dark() */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: var(--bg-page-dark);
+    --bg-elevated: var(--bg-elevated-dark);
+    --bg-subtle: var(--bg-subtle-dark);
+    --bg-glass: var(--bg-glass-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-tertiary: var(--text-tertiary-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --accent-primary: var(--accent-primary-dark);
+    --accent-primary-hover: var(--accent-primary-hover-dark);
+    --accent-secondary: var(--accent-secondary-dark);
+    --accent-cyan: var(--accent-cyan-dark);
+    --on-accent: var(--on-accent-dark);
+    --shadow-card: var(--shadow-card-dark);
+    --hero-glow: var(--hero-glow-dark);
+    --scrollbar-track: #0b101d;
+    --scrollbar-thumb: #3c4a66;
+  }
+}
+
+/* Modern light-dark() token mapping */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+    --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+    --bg-glass: light-dark(var(--bg-glass-light), var(--bg-glass-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-tertiary: light-dark(var(--text-tertiary-light), var(--text-tertiary-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --accent-primary: light-dark(var(--accent-primary-light), var(--accent-primary-dark));
+    --accent-primary-hover: light-dark(var(--accent-primary-hover-light), var(--accent-primary-hover-dark));
+    --accent-secondary: light-dark(var(--accent-secondary-light), var(--accent-secondary-dark));
+    --accent-cyan: light-dark(var(--accent-cyan-light), var(--accent-cyan-dark));
+    --on-accent: light-dark(var(--on-accent-light), var(--on-accent-dark));
+    --shadow-card: light-dark(var(--shadow-card-light), var(--shadow-card-dark));
+    --scrollbar-track: light-dark(#eef1f6, #0b101d);
+    --scrollbar-thumb: light-dark(#6b778d, #566687);
+  }
+}
+
+/* Reflect meta[name="color-scheme"] override onto :root */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --hero-glow: var(--hero-glow-dark);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --hero-glow: var(--hero-glow-light);
+}
+
+/* Explicit theme icon visibility without needing JS class branching */
+.theme-icon-to-light,
+.theme-icon-to-dark {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-to-light {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-to-dark {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light dark"]) {
+  @media (prefers-color-scheme: dark) {
+    .theme-icon-to-light {
+      display: inline-flex;
+    }
+  }
+  @media (prefers-color-scheme: light), (prefers-color-scheme: no-preference) {
+    .theme-icon-to-dark {
+      display: inline-flex;
+    }
+  }
+}
+
+/* Native browser UI theming */
+:root {
+  accent-color: var(--accent-primary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
